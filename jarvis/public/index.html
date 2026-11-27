@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>__ASISTENTE__</title>
+<meta name="jarvis-token" content="__TOKEN__">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><circle cx='32' cy='32' r='26' fill='none' stroke='%2336d7ff' stroke-width='6'/><circle cx='32' cy='32' r='10' fill='%2336d7ff'/></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<header class="top">
+  <div class="brand"><span class="brand-dot"></span><span id="nombre">__ASISTENTE__</span></div>
+  <div class="top-meta">
+    <span id="reloj" class="mono"></span>
+    <span id="cerebro" class="chip mono">conectando…</span>
+  </div>
+</header>
+
+<main class="layout">
+  <aside class="panel" id="lateral">
+    <section class="card">
+      <h2>Sistemas</h2>
+      <ul class="sistemas" id="sistemas"></ul>
+    </section>
+    <section class="card" id="wa-card" hidden>
+      <h2>Vincular WhatsApp</h2>
+      <p class="muted">En tu móvil: WhatsApp → Ajustes → Dispositivos vinculados → Vincular dispositivo, y escanea:</p>
+      <img id="wa-qr" alt="Código QR de WhatsApp">
+    </section>
+    <section class="card">
+      <h2>Tareas</h2>
+      <ul class="lista" id="tareas"><li class="muted">Sin tareas pendientes.</li></ul>
+    </section>
+    <section class="card">
+      <h2>Avisos</h2>
+      <ul class="lista avisos" id="avisos"><li class="muted">Nada nuevo.</li></ul>
+    </section>
+  </aside>
+
+  <section class="centro">
+    <div class="nucleo" id="nucleo" data-estado="reposo" aria-hidden="true">
+      <svg viewBox="0 0 200 200">
+        <circle class="anillo a1" cx="100" cy="100" r="92"/>
+        <circle class="anillo a2" cx="100" cy="100" r="78"/>
+        <circle class="anillo a3" cx="100" cy="100" r="64"/>
+        <circle class="corazon" id="corazon" cx="100" cy="100" r="34"/>
+      </svg>
+    </div>
+    <p class="estado mono" id="estado" role="status">En línea</p>
+
+    <div class="chat" id="chat" aria-live="polite"></div>
+
+    <div class="sugerencias" id="sugerencias">
+      <button>Revisa mi correo</button>
+      <button>¿Qué tengo en WhatsApp?</button>
+      <button>¿Cuánto he vendido esta semana?</button>
+      <button>Créame una web para mi negocio</button>
+      <button>¿Qué tareas tengo?</button>
+    </div>
+
+    <form class="entrada" id="form">
+      <button type="button" class="mic" id="mic" title="Hablar (Ctrl+Espacio)" aria-label="Hablar">
+        <svg viewBox="0 0 24 24"><path d="M12 15a3 3 0 0 0 3-3V6a3 3 0 1 0-6 0v6a3 3 0 0 0 3 3Zm5-3a5 5 0 0 1-10 0H5a7 7 0 0 0 6 6.92V21h2v-2.08A7 7 0 0 0 19 12h-2Z"/></svg>
+      </button>
+      <input id="texto" autocomplete="off" placeholder="Habla o escribe una orden…" aria-label="Mensaje">
+      <button class="enviar" aria-label="Enviar">
+        <svg viewBox="0 0 24 24"><path d="M3 20.5 21 12 3 3.5v6.6L15 12 3 13.9z"/></svg>
+      </button>
+    </form>
+    <div class="controles">
+      <label><input type="checkbox" id="manos-libres"> Manos libres (di «<span id="palabra">__ASISTENTE__</span>»)</label>
+      <label><input type="checkbox" id="voz-on" checked> Responder con voz</label>
+      <label><input type="checkbox" id="avisos-voz"> Leer avisos</label>
+      <button type="button" id="nueva" class="link">Nueva conversación</button>
+    </div>
+  </section>
+</main>
+<script src="/static/app.js"></script>
+</body>
+</html>
